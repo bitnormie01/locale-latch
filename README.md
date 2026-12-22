@@ -2,25 +2,40 @@
 
 **Is this translated flyer still made from the current notice?**
 
-[![Watch the 96-second demo](docs/demo/thumbnail.png)](docs/demo/locale-latch-demo.mp4)
+[![Watch the 2-minute demo](docs/demo/thumbnail.png)](docs/demo/locale-latch-demo.mp4)
 
-A library prints a workshop flyer in Spanish. Later the workshop moves to another room, and the
-English notice is updated. The Spanish flyer on the wall still says the old room, and nothing about
-it looks wrong. Locale Latch lets a visitor check: the publisher and the translator each record
-digests of their own text on Stellar Testnet, and a reader compares the two.
+A library prints a workshop flyer in Spanish. Later the workshop moves, the English notice is
+updated, and the Spanish flyer on the wall still says the old room. Nothing about it looks wrong.
+
+With Locale Latch the flyer carries a QR code. A publisher signs the notice and a separate
+translator signs the translation, each with their own Stellar Testnet account. Whoever scans the
+flyer sees **Current**, **Out of date** (with the new wording), or **Old flyer** (the translator has
+issued a newer edition). There is no server and no database: the whole site is static files.
 
 Built for [Stellar Hacks: Full Orbit](https://dorahacks.io/hackathon/stellar-hacks-full-orbit/detail).
 
-## Who it is for
+## Who it is for, and why
 
-Libraries, community centres, clinics and local councils that publish notices in one language and
-rely on someone else, often a volunteer, to translate them. The publisher and the translator are
-separate parties: neither has to run a server for the other, and neither can write the other's
-record. This is a prototype with two fictional notices; it has not been tried with a real library.
+Libraries, community centres, clinics and councils that publish in one language and rely on someone
+else, often a volunteer, to translate.
+
+What we found about the need:
+
+- The California courts' [guidance on maintaining translations](https://languageaccess.courts.ca.gov/zh-hant/node/39)
+  asks courts to "adopt a process to ensure that the translation is updated in a timely manner when
+  there is a revision".
+- A vendor's [article on New Jersey's language access law](https://www.weglot.com/blog/new-jerseys-language-access-law)
+  says "Outdated translations can create more problems than no translation at all."
+- The Debian project has long [tracked which translated pages lag behind the English](https://www.debian.org/devel/website/uptodate.en.html),
+  for web pages whose translations live in one repository.
+
+That shows staleness is a recognised problem. **We know of nobody who has asked for this tool**, and
+it has not been tried with a real library. What differs from Debian's check: it works for printed
+paper, the two parties share no repository or server, and the reader does the check.
 
 ## How to run
 
-You need Node.js 22.12 or newer and an internet connection. No wallet, keys or funds.
+You need Node.js 22.12 or newer and an internet connection. No keys or funds.
 
 ```sh
 git clone https://github.com/bitnormie01/locale-latch.git
@@ -29,125 +44,102 @@ npm ci
 npm start
 ```
 
-Open http://127.0.0.1:8787. This is a **live Testnet read** of the published sample accounts: the
-Making Workshop edition shows **Source changed** (the notice moved to Room 4 after it was
-translated) and Garden Chat shows **Current edition**.
+Open http://127.0.0.1:8787, then either:
 
-### Publish your own notices and change one
+1. **Run the sample story.** One click makes two Friendbot-funded accounts, publishes a notice and
+   its translation and opens the flyer. Press **Change the notice on Testnet** and it turns
+   **Out of date**. This works even after a Testnet reset.
+2. **Scan an earlier flyer.** The Making Workshop flyer is out of date; Garden Chat is current.
+3. **Do it by hand.** Publisher page, then the translator link, then print the flyer.
 
-```sh
-npm run setup
-npm start -- --operator
-```
-
-`npm run setup` creates two throwaway accounts, funds them with Friendbot and publishes both
-notices and both Spanish editions (about 30 seconds). Both cards now show **Current edition**.
-Press **Publish room change on Stellar Testnet**: within a few seconds Making Workshop flips to
-**Source changed**, with a link to your transaction, while Garden Chat stays current.
-
-To do the same from a second terminal use `npm run change`, and `npm run restore` to move the
-workshop back. Run `npm run setup` again at any time for fresh accounts.
-
-### No network
-
-```sh
-npm start -- --fixture
-```
-
-Shows the two states from built-in data, clearly labelled as an offline fixture.
+To use a phone, host the built folder: `npm run build` writes a static site to `dist/` that any
+static host can serve (it uses relative paths). QR codes point at wherever the page is served from.
 
 ## Verify it on Testnet
 
-`npm run verify` checks every reference below against Horizon: that each account holds the expected
-bytes and each transaction wrote them. `npm run verify -- --local` does the same for your own.
+`npm run verify` reads Horizon and checks that the two sample flyers give the stated answers and
+that each transaction below succeeded and was signed by the right account.
 
 | What | Reference |
 | --- | --- |
-| Publisher account | [`GCY65IE7…4YCP7`](https://stellar.expert/explorer/testnet/account/GCY65IE7TFDUYTHMBNP4SEUTRZMFRXLAHTIZXK3U74KF5T7QQAN4YCP7) |
-| Translator account | [`GBF5EOJX…ED5G`](https://stellar.expert/explorer/testnet/account/GBF5EOJXDOCKNJXQOZJN7KLAISJ2HM52Z7ZGFHNOVKSGUHZKIA7PED5G) |
-| Publisher writes both source notices | [`2f953e20…5bcd`](https://stellar.expert/explorer/testnet/tx/2f953e2039b1d2f428ce3396ad1ce288a5f63a0af8c304df499d15c1afac5bcd) |
-| Translator writes both Spanish editions | [`45fcad7e…93fd`](https://stellar.expert/explorer/testnet/tx/45fcad7ef21d49c3709bfb9701b73535879520df2b4928c5a8def737b8b493fd) |
-| Publisher moves the workshop to Room 4 | [`93919afb…b79f`](https://stellar.expert/explorer/testnet/tx/93919afbee0e9bfefa0ecd871bce0e19e182578107e27d4e91999efda939b79f) |
+| Publisher account | [`GA3X5IFO…DTUP`](https://stellar.expert/explorer/testnet/account/GA3X5IFOYRCVSOJCAXF3PZVMYA73Z6VRXIUMPVAVLKISSW2QREUWDTUP) |
+| Translator account | [`GASKCN6B…QPAS`](https://stellar.expert/explorer/testnet/account/GASKCN6B5PBVWRNV2X5PJ7ZFJBISLMEDCSSDSISLKFDEDYN2PNEYQPAS) |
+| Publisher signs the Garden Chat notice | [`28db2e1d…cd81`](https://stellar.expert/explorer/testnet/tx/28db2e1da4deec8217979f9a8bca545c16f467693d82b16ac5b5d1c624f9cd81) |
+| Translator signs its Spanish edition | [`f4632439…eff1`](https://stellar.expert/explorer/testnet/tx/f46324391ccf98987fae859f5fd03e7faf7fc0dd81f93ceb8c5bd2d30435eff1) |
+| Translator signs the workshop edition | [`bb2c4e03…67bb`](https://stellar.expert/explorer/testnet/tx/bb2c4e0396d49950f885d0d90d0a703b440de5b08550242ef8c7caf2fd6c67bb) |
+| Publisher moves the workshop to Room 4 | [`cb3dd1ad…d5d6`](https://stellar.expert/explorer/testnet/tx/cb3dd1ad4811d6030edf9503c1ac10c469ee577684b08e14f7d4b4bdb114d5d6) |
 
-The full keys and hashes are in [`testnet.json`](testnet.json). Testnet is reset from time to time;
-if the sample disappears, `npm run setup` still works.
+Full keys and hashes are in [`sample.json`](sample.json). Testnet is reset from time to time; if the
+sample disappears, the one-click story still works, and `npm run sample` publishes a new one.
 
 ## How it works
 
-No smart contract: each party writes
+No smart contract. Each party writes
 [account data entries](https://developers.stellar.org/docs/learn/fundamentals/transactions/list-of-operations#manage-data)
 that only its own key can change.
 
 | Account | Entry name | Value |
 | --- | --- | --- |
-| Publisher | `ll:v1:source:<notice>` | SHA-256 of the current notice (32 bytes) |
-| Translator | `ll:v1:edition:<notice>:es:e1` | SHA-256 of the notice translated from, then SHA-256 of the translation (64 bytes) |
+| Publisher | `ll2:s:<notice>:<nn>` | the notice text, in 64-byte chunks |
+| Translator | `ll2:t:<notice>:<lang>:h` | SHA-256 of the text translated from, then the publisher's public key |
+| Translator | `ll2:t:<notice>:<lang>:<nn>` | the translation, in 64-byte chunks |
 
-A flyer's QR code names a notice, language and edition, and nothing else. The reader then:
+The QR code holds the two public keys, the notice name, the language and a fingerprint of the
+printed edition, after the `#` so the web host never receives them. The reader:
 
-1. reads both pinned accounts from Horizon and requires both responses at the **same ledger**;
-2. rejects the observation unless that ledger closed within the last 30 seconds;
-3. checks the translation digest against the text it is about to show;
-4. reports **Current edition** if the two source digests match, **Source changed** if the
-   publisher has moved on, and **Edition mismatch** or **Unable to verify** for anything else.
+1. reads both accounts from Horizon and requires both answers at the **same, recent ledger**;
+2. says **Old flyer** if the translator's latest edition is not the one printed;
+3. otherwise hashes the publisher's current text and compares it with what was translated;
+4. refuses to say **Current** for missing, damaged or foreign records, and removes any answer older
+   than 30 seconds from the screen.
 
-A result disappears from the page when its ledger goes stale, even in a background tab. A QR code
-cannot choose the accounts, the network or the server, and the server listens on loopback only.
+If the notice changes while a translator is typing, the record names the text they actually saw, so
+readers are told it is out of date.
 
-For a room change, the transaction hash is computed and saved *before* sending, so a lost response
-is resolved by looking the hash up instead of sending twice.
+**Signing:** the [Freighter](https://www.freighter.app/) wallet on Test Net, or a practice key that
+the page generates, funds with Friendbot and keeps in the browser's local storage.
 
-**Cost:** each data entry raises an account's minimum balance by 0.5 XLM, and a change is one
-ordinary transaction.
+**Cost:** each entry raises the account's minimum balance by 0.5 XLM. A 200-byte notice is four
+entries (2 XLM, returned when removed); publishing is one ordinary transaction.
 
 ## Commands
 
 | Command | What it does |
 | --- | --- |
-| `npm start` | Live read of your accounts, or of the published sample before setup |
-| `npm start -- --sample` | Live read of the published sample |
-| `npm start -- --operator` | Your accounts, with the publish button |
-| `npm start -- --fixture` | Offline demonstration |
-| `npm run setup` | New Friendbot-funded accounts and notices |
-| `npm run change` / `npm run restore` | Move the workshop to Room 4 / back to Room 2 |
+| `npm start` | Build and serve on 127.0.0.1:8787 (`PORT` to change) |
+| `npm run build` | Static site into `dist/` |
 | `npm run verify` | Check the Testnet references |
+| `npm run sample` | Publish a new sample and rewrite `sample.json` |
 | `npm run check` | Type check |
-| `npm test` | Unit and server tests, no network |
-| `npm run test:browser` | Browser tests; first `npx playwright install chromium` |
+| `npm test` | Unit tests, no network |
+| `npm run test:browser` | Whole flow in a real browser against an in-memory ledger; first `npx playwright install chromium` |
 
-Optional environment variables: `PORT` (default 8787) and `CHROMIUM_EXECUTABLE` (a local Chromium
-for the browser tests). There are no secrets to configure.
+`CHROMIUM_EXECUTABLE` points the browser tests at a local Chromium. There are no secrets to
+configure; `npm run sample` writes its Testnet keys to the git-ignored `.local/`.
 
-`npm run setup` writes Testnet keys to `.local/`, which is git-ignored. The server only ever loads
-the publisher key, and only with `--operator`. The write code is fixed to Testnet.
+## Limits
 
-## What is mocked, and what is unfinished
-
-- **Fictional content.** Two notices, one language, one edition. The wording lives in
-  [`src/catalog.ts`](src/catalog.ts); only digests are on Stellar.
-- **Only catalogued wording is recognised.** A publisher value the reader has no text for shows
-  **Edition mismatch**, not **Source changed**. A real system needs a place to fetch notice text
-  and check it against the digest.
-- **Trust is configured, not discovered.** The reader pins two account IDs. There is no directory
-  of who a publisher or translator really is.
-- **Local only.** The QR codes point at `127.0.0.1`, so a phone cannot use them. There is no hosted
-  deployment.
+- **Testnet only**, not audited. Practice keys sit unencrypted in local storage and are throwaway.
+- **Freighter is untested with the real extension**; only its adapter is tested, with a test double.
+- **The accounts are the trust.** A forged flyer can carry a forger's own two accounts and read
+  "Current". There is no directory of who an account belongs to; the reader shows both so they can
+  be compared with ones published elsewhere.
 - **Trusts one Horizon server** (`horizon-testnet.stellar.org`) without verifying ledger proofs.
-- **Not checked:** translation quality, the printed paper, or where a workshop actually happens.
-- **Testnet only.** Nothing here is audited or intended for mainnet.
+- Text is public, at most 1024 bytes, plain text only. Do not put personal data in a notice.
+- It does not judge translation quality or where an event really takes place.
+- The demo video was recorded from the page running locally; its narration is a synthetic voice.
 
 ## Layout
 
 ```
-src/       catalog, Horizon reader, comparison, receipt check, loopback server
-scripts/   setup, change/restore, verify
-public/    the web page
-tests/     unit, server and browser tests
-docs/demo/ narrated demo video
+src/       record format and comparison, Horizon reads, signing, links
+web/       the page
+scripts/   build, serve, sample, verify
+tests/     unit tests and browser tests
 ```
 
-TypeScript run directly by Node, with `@stellar/stellar-sdk` 17.4.0 and `qrcode`. Built solo with
-AI assistance.
+TypeScript with `@stellar/stellar-sdk` 17.4.0, `@stellar/freighter-api` and `qrcode`, bundled by
+esbuild. Built solo with AI assistance.
 
 ## License
 

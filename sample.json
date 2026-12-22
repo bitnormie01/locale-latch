@@ -1,0 +1,26 @@
+{
+  "publisher": "GA3X5IFOYRCVSOJCAXF3PZVMYA73Z6VRXIUMPVAVLKISSW2QREUWDTUP",
+  "translator": "GASKCN6B5PBVWRNV2X5PJ7ZFJBISLMEDCSSDSISLKFDEDYN2PNEYQPAS",
+  "flyers": [
+    {
+      "label": "Making Workshop",
+      "notice": "room-change",
+      "language": "es",
+      "flyer": "21ab4be5060ae1cc",
+      "expected": "source-changed"
+    },
+    {
+      "label": "Garden Chat",
+      "notice": "garden-chat",
+      "language": "es",
+      "flyer": "006e02373f789b1d",
+      "expected": "current"
+    }
+  ],
+  "transactions": {
+    "gardenNotice": "28db2e1da4deec8217979f9a8bca545c16f467693d82b16ac5b5d1c624f9cd81",
+    "gardenTranslation": "f46324391ccf98987fae859f5fd03e7faf7fc0dd81f93ceb8c5bd2d30435eff1",
+    "workshopTranslation": "bb2c4e0396d49950f885d0d90d0a703b440de5b08550242ef8c7caf2fd6c67bb",
+    "workshopMoved": "cb3dd1ad4811d6030edf9503c1ac10c469ee577684b08e14f7d4b4bdb114d5d6"
+  }
+}

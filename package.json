@@ -1,0 +1,33 @@
+{
+  "name": "locale-latch",
+  "description": "Check whether a translated flyer still matches its publisher's current notice, using Stellar account data",
+  "private": true,
+  "version": "0.1.0",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "start": "node --experimental-strip-types src/main.ts",
+    "setup": "node --experimental-strip-types scripts/setup.ts",
+    "change": "node --experimental-strip-types scripts/room.ts change",
+    "restore": "node --experimental-strip-types scripts/room.ts restore",
+    "verify": "node --experimental-strip-types scripts/verify.ts",
+    "check": "tsc --noEmit",
+    "test": "node --experimental-strip-types --test tests/*.test.ts tests/*.test.mjs",
+    "test:browser": "node --experimental-strip-types --test tests/browser/*.test.mjs"
+  },
+  "dependencies": {
+    "@stellar/stellar-sdk": "17.4.0",
+    "qrcode": "1.5.4"
+  },
+  "devDependencies": {
+    "@types/node": "22.15.3",
+    "@types/qrcode": "1.5.5",
+    "jsqr": "1.4.0",
+    "playwright": "1.60.0",
+    "pngjs": "7.0.0",
+    "typescript": "5.9.3"
+  }
+}

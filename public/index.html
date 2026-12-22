@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Locale Latch</title>
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/view.mjs"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Locale Latch</h1>
+      <p class="lead">Is this translated flyer still made from the library's current notice?</p>
+      <p id="mode" class="badge">Checking mode</p>
+    </header>
+    <nav id="links" aria-label="Sample flyers"></nav>
+    <p id="status" aria-live="polite">Checking</p>
+    <section id="cards" aria-label="Edition comparisons"></section>
+    <p class="actions">
+      <button id="refresh">Check now</button>
+      <button id="publish" hidden>Publish room change on Stellar Testnet</button>
+    </p>
+    <p id="receipt" aria-live="polite"></p>
+    <footer>
+      Fictional library notices. A current edition does not verify the printed paper,
+      the quality of the translation, or where a workshop really takes place.
+    </footer>
+  </main>
+</body>
+</html>

@@ -2,6 +2,8 @@
 
 **Is this translated flyer still made from the current notice?**
 
+**Live page (Testnet):** https://bitnormie01.github.io/locale-latch/
+
 [![Watch the 2-minute demo](docs/demo/thumbnail.png)](docs/demo/locale-latch-demo.mp4)
 
 A library prints a workshop flyer in Spanish. Later the workshop moves, the English notice is

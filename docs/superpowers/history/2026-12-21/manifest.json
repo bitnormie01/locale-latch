@@ -1,0 +1,698 @@
+{
+  "project": "locale-latch",
+  "spec": "docs/superpowers/specs/2026-12-21-locale-latch-design.md",
+  "subsystems": [
+    "locale-latch"
+  ],
+  "tasks": [
+    {
+      "id": "locale-latch:1",
+      "subsystem": "locale-latch",
+      "title": "Initialize the local TypeScript and browser-test package",
+      "plan": "docs/superpowers/plans/2026-12-21-locale-latch.md",
+      "depends_on": [],
+      "effort": "low",
+      "model_tier": "fast",
+      "files": {
+        "create": [
+          "package.json",
+          "package-lock.json",
+          "tsconfig.json",
+          ".gitignore",
+          "src/types.ts"
+        ],
+        "modify": [],
+        "test": [
+          "tests/setup.test.mjs"
+        ]
+      },
+      "provides": [
+        "type Pins = { publisher: string; translator: string }",
+        "type Snapshot = { ledger: number; closeMs: number; expiresMs: number; source: Record<string,string>; edition: Record<string,string> }"
+      ],
+      "requires": [],
+      "gate": {
+        "run": "node --test tests/setup.test.mjs && npm run check && printf 'PASS\\n'",
+        "expect": "PASS"
+      },
+      "commit": "chore: initialize local Locale Latch package",
+      "human_gate": false,
+      "allow_empty": false,
+      "status": "pending"
+    },
+    {
+      "id": "locale-latch:2",
+      "subsystem": "locale-latch",
+      "title": "Bind two known flyer editions to immutable byte fixtures",
+      "plan": "docs/superpowers/plans/2026-12-21-locale-latch.md",
+      "depends_on": [
+        "locale-latch:1"
+      ],
+      "effort": "medium",
+      "model_tier": "top",
+      "files": {
+        "create": [
+          "src/catalog.ts"
+        ],
+        "modify": [],
+        "test": [
+          "tests/catalog.test.ts"
+        ]
+      },
+      "provides": [
+        "sourceKey(notice: string): string",
+        "editionKey(notice: string, locale: string, edition: string): string",
+        "parseSelection(params: URLSearchParams): Selection | null",
+        "digest(bytes: string): Buffer",
+        "base64(input: unknown, size: number): Buffer | null",
+        "const catalog: Record<NoticeId, Notice>",
+        "type NoticeId = \"room-change\" | \"garden-chat\"",
+        "type Selection = { notice: NoticeId; locale: \"es\"; edition: \"e1\" }"
+      ],
+      "requires": [],
+      "gate": {
+        "run": "node --experimental-strip-types --test tests/catalog.test.ts && printf 'PASS\\n'",
+        "expect": "PASS"
+      },
+      "commit": "feat: bind exact synthetic flyer editions",
+      "human_gate": false,
+      "allow_empty": false,
+      "status": "pending"
+    },
+    {
+      "id": "locale-latch:3",
+      "subsystem": "locale-latch",
+      "title": "Read one recent shared Horizon observation",
+      "plan": "docs/superpowers/plans/2026-12-21-locale-latch.md",
+      "depends_on": [
+        "locale-latch:1"
+      ],
+      "effort": "high",
+      "model_tier": "top",
+      "files": {
+        "create": [
+          "src/horizon.ts"
+        ],
+        "modify": [],
+        "test": [
+          "tests/horizon.test.ts"
+        ]
+      },
+      "provides": [
+        "readSnapshot(pins: Pins, fetcher?: typeof fetch, now?: () => number): Promise<Snapshot>"
+      ],
+      "requires": [
+        "type Pins = { publisher: string; translator: string }",
+        "type Snapshot = { ledger: number; closeMs: number; expiresMs: number; source: Record<string,string>; edition: Record<string,string> }"
+      ],
+      "gate": {
+        "run": "node --experimental-strip-types --test tests/horizon.test.ts && printf 'PASS\\n'",
+        "expect": "PASS"
+      },
+      "commit": "feat: require a shared recent Testnet observation",
+      "human_gate": false,
+      "allow_empty": false,
+      "status": "pending"
+    },
+    {
+      "id": "locale-latch:4",
+      "subsystem": "locale-latch",
+      "title": "Classify the two notices without authenticating paper",
+      "plan": "docs/superpowers/plans/2026-12-21-locale-latch.md",
+      "depends_on": [
+        "locale-latch:1",
+        "locale-latch:2",
+        "locale-latch:3"
+      ],
+      "effort": "medium",
+      "model_tier": "top",
+      "files": {
+        "create": [
+          "src/report.ts"
+        ],
+        "modify": [],
+        "test": [
+          "tests/report.test.ts"
+        ]
+      },
+      "provides": [
+        "toReport(snapshot: Snapshot, pins: Pins, mode: Mode, selection: Selection, now: number): Report",
+        "emptyReport(mode: Mode, state: \"unavailable\" | \"mismatched\"): Report",
+        "type Report = { mode: Mode; ledger: number | null; ttlMs: number; accounts: string[]; cards: Card[] }"
+      ],
+      "requires": [
+        "type Pins = { publisher: string; translator: string }",
+        "type Snapshot = { ledger: number; closeMs: number; expiresMs: number; source: Record<string,string>; edition: Record<string,string> }",
+        "sourceKey(notice: string): string",
+        "editionKey(notice: string, locale: string, edition: string): string",
+        "digest(bytes: string): Buffer",
+        "base64(input: unknown, size: number): Buffer | null",
+        "const catalog: Record<NoticeId, Notice>",
+        "type NoticeId = \"room-change\" | \"garden-chat\"",
+        "type Selection = { notice: NoticeId; locale: \"es\"; edition: \"e1\" }"
+      ],
+      "gate": {
+        "run": "node --experimental-strip-types --test tests/report.test.ts && printf 'PASS\\n'",
+        "expect": "PASS"
+      },
+      "commit": "feat: classify exact flyer editions at observed ledger",
+      "human_gate": false,
+      "allow_empty": false,
+      "status": "pending"
+    },
+    {
+      "id": "locale-latch:5",
+      "subsystem": "locale-latch",
+      "title": "Prevent generation races and expired green state",
+      "plan": "docs/superpowers/plans/2026-12-21-locale-latch.md",
+      "depends_on": [
+        "locale-latch:4"
+      ],
+      "effort": "high",
+      "model_tier": "top",
+      "files": {
+        "create": [
+          "public/status.mjs"
+        ],
+        "modify": [],
+        "test": [
+          "tests/browser-state.test.mjs"
+        ]
+      },
+      "provides": [
+        "createGuard(clock: () => number): Guard"
+      ],
+      "requires": [],
+      "gate": {
+        "run": "node --test tests/browser-state.test.mjs && printf 'PASS\\n'",
+        "expect": "PASS"
+      },
+      "commit": "feat: expire stale and out-of-order visitor results",
+      "human_gate": false,
+      "allow_empty": false,
+      "status": "pending"
+    },
+    {
+      "id": "locale-latch:6",
+      "subsystem": "locale-latch",
+      "title": "Serve the local reader and bounded QR routes",
+      "plan": "docs/superpowers/plans/2026-12-21-locale-latch.md",
+      "depends_on": [
+        "locale-latch:2",
+        "locale-latch:4",
+        "locale-latch:5"
+      ],
+      "effort": "high",
+      "model_tier": "top",
+      "files": {
+        "create": [
+          "src/app.ts",
+          "public/index.html",
+          "public/view.mjs"
+        ],
+        "modify": [],
+        "test": [
+          "tests/web-contract.test.ts"
+        ]
+      },
+      "provides": [
+        "makeServer(options: Options): Server",
+        "type Receipt = { hash: string | null; ledger: number | null; paired: boolean; status: string }"
+      ],
+      "requires": [
+        "parseSelection(params: URLSearchParams): Selection | null",
+        "emptyReport(mode: Mode, state: \"unavailable\" | \"mismatched\"): Report",
+        "createGuard(clock: () => number): Guard",
+        "type Selection = { notice: NoticeId; locale: \"es\"; edition: \"e1\" }",
+        "type Report = { mode: Mode; ledger: number | null; ttlMs: number; accounts: string[]; cards: Card[] }"
+      ],
+      "gate": {
+        "run": "node --experimental-strip-types --test tests/web-contract.test.ts && printf 'PASS\\n'",
+        "expect": "PASS"
+      },
+      "commit": "feat: add local reader and edition QR routes",
+      "human_gate": false,
+      "allow_empty": false,
+      "status": "pending"
+    },
+    {
+      "id": "locale-latch:7",
+      "subsystem": "locale-latch",
+      "title": "Integrate offline browser verification and QR decoding",
+      "plan": "docs/superpowers/plans/2026-12-21-locale-latch.md",
+      "depends_on": [
+        "locale-latch:1",
+        "locale-latch:2",
+        "locale-latch:4",
+        "locale-latch:6"
+      ],
+      "effort": "medium",
+      "model_tier": "standard",
+      "files": {
+        "create": [
+          "src/fixture.ts"
+        ],
+        "modify": [],
+        "test": [
+          "tests/offline-browser.test.mjs"
+        ]
+      },
+      "provides": [
+        "fixture(): Snapshot",
+        "fixtureReader(selection: Selection, changed?: boolean): Promise<Report>"
+      ],
+      "requires": [
+        "sourceKey(notice: string): string",
+        "editionKey(notice: string, locale: string, edition: string): string",
+        "digest(bytes: string): Buffer",
+        "const catalog: Record<NoticeId, Notice>",
+        "toReport(snapshot: Snapshot, pins: Pins, mode: Mode, selection: Selection, now: number): Report",
+        "makeServer(options: Options): Server",
+        "type Selection = { notice: NoticeId; locale: \"es\"; edition: \"e1\" }",
+        "type Report = { mode: Mode; ledger: number | null; ttlMs: number; accounts: string[]; cards: Card[] }",
+        "type Snapshot = { ledger: number; closeMs: number; expiresMs: number; source: Record<string,string>; edition: Record<string,string> }"
+      ],
+      "gate": {
+        "run": "node --experimental-strip-types --test tests/offline-browser.test.mjs && printf 'PASS\\n'",
+        "expect": "PASS"
+      },
+      "commit": "test: verify the fixture and browser paths without live evidence",
+      "human_gate": false,
+      "allow_empty": false,
+      "status": "pending"
+    },
+    {
+      "id": "locale-latch:8",
+      "subsystem": "locale-latch",
+      "title": "Validate a successful transaction and coherent target/control pair",
+      "plan": "docs/superpowers/plans/2026-12-21-locale-latch.md",
+      "depends_on": [
+        "locale-latch:2",
+        "locale-latch:4"
+      ],
+      "effort": "high",
+      "model_tier": "top",
+      "files": {
+        "create": [
+          "src/proof.ts"
+        ],
+        "modify": [],
+        "test": [
+          "tests/proof.test.ts"
+        ]
+      },
+      "provides": [
+        "confirmedLedger(hash: string, publisher: string, key: string, value: string, tx: unknown, operations: unknown): number | null",
+        "confirmedPair(report: Report, expected: PairBytes, ledger: number, now: number): boolean"
+      ],
+      "requires": [
+        "base64(input: unknown, size: number): Buffer | null",
+        "toReport(snapshot: Snapshot, pins: Pins, mode: Mode, selection: Selection, now: number): Report",
+        "type Report = { mode: Mode; ledger: number | null; ttlMs: number; accounts: string[]; cards: Card[] }"
+      ],
+      "gate": {
+        "run": "node --experimental-strip-types --test tests/proof.test.ts && printf 'PASS\\n'",
+        "expect": "PASS"
+      },
+      "commit": "feat: verify effective publication and unchanged control",
+      "human_gate": false,
+      "allow_empty": false,
+      "status": "pending"
+    },
+    {
+      "id": "locale-latch:9",
+      "subsystem": "locale-latch",
+      "title": "Persist a single pending publication and reconcile after restart",
+      "plan": "docs/superpowers/plans/2026-12-21-locale-latch.md",
+      "depends_on": [
+        "locale-latch:1",
+        "locale-latch:2",
+        "locale-latch:4",
+        "locale-latch:6",
+        "locale-latch:7",
+        "locale-latch:8"
+      ],
+      "effort": "high",
+      "model_tier": "top",
+      "files": {
+        "create": [
+          "src/operator.ts"
+        ],
+        "modify": [],
+        "test": [
+          "tests/operator.test.ts"
+        ]
+      },
+      "provides": [
+        "operator(pins: Pins, file: string, adapter: Adapter): Operator",
+        "type Adapter = { observe: () => Promise<Snapshot>; prepare: (key: string, value: Buffer) => Promise<{ hash: string; payload: string }>; send: (payload: string) => Promise<void>; lookup: (hash: string) => Promise<{ tx: unknown; operations: unknown } | null> }"
+      ],
+      "requires": [
+        "type Pins = { publisher: string; translator: string }",
+        "type Snapshot = { ledger: number; closeMs: number; expiresMs: number; source: Record<string,string>; edition: Record<string,string> }",
+        "sourceKey(notice: string): string",
+        "editionKey(notice: string, locale: string, edition: string): string",
+        "digest(bytes: string): Buffer",
+        "const catalog: Record<NoticeId, Notice>",
+        "toReport(snapshot: Snapshot, pins: Pins, mode: Mode, selection: Selection, now: number): Report",
+        "confirmedLedger(hash: string, publisher: string, key: string, value: string, tx: unknown, operations: unknown): number | null",
+        "confirmedPair(report: Report, expected: PairBytes, ledger: number, now: number): boolean",
+        "fixture(): Snapshot",
+        "type Report = { mode: Mode; ledger: number | null; ttlMs: number; accounts: string[]; cards: Card[] }",
+        "type Receipt = { hash: string | null; ledger: number | null; paired: boolean; status: string }"
+      ],
+      "gate": {
+        "run": "node --experimental-strip-types --test tests/operator.test.ts && printf 'PASS\\n'",
+        "expect": "PASS"
+      },
+      "commit": "feat: reconcile one publication by durable hash",
+      "human_gate": false,
+      "allow_empty": false,
+      "status": "pending"
+    },
+    {
+      "id": "locale-latch:10",
+      "subsystem": "locale-latch",
+      "title": "Connect the local runtime to the supported Stellar SDK",
+      "plan": "docs/superpowers/plans/2026-12-21-locale-latch.md",
+      "depends_on": [
+        "locale-latch:1",
+        "locale-latch:3",
+        "locale-latch:4",
+        "locale-latch:6",
+        "locale-latch:7",
+        "locale-latch:8",
+        "locale-latch:9"
+      ],
+      "effort": "high",
+      "model_tier": "top",
+      "files": {
+        "create": [
+          "src/main.ts",
+          "src/testnet.ts"
+        ],
+        "modify": [],
+        "test": [
+          "tests/runtime-boundaries.test.ts"
+        ]
+      },
+      "provides": [
+        "makeMain(args: string[], env: NodeJS.ProcessEnv): Promise<Server>"
+      ],
+      "requires": [
+        "type Pins = { publisher: string; translator: string }",
+        "readSnapshot(pins: Pins, fetcher?: typeof fetch, now?: () => number): Promise<Snapshot>",
+        "toReport(snapshot: Snapshot, pins: Pins, mode: Mode, selection: Selection, now: number): Report",
+        "emptyReport(mode: Mode, state: \"unavailable\" | \"mismatched\"): Report",
+        "makeServer(options: Options): Server",
+        "fixtureReader(selection: Selection, changed?: boolean): Promise<Report>",
+        "operator(pins: Pins, file: string, adapter: Adapter): Operator",
+        "type Adapter = { observe: () => Promise<Snapshot>; prepare: (key: string, value: Buffer) => Promise<{ hash: string; payload: string }>; send: (payload: string) => Promise<void>; lookup: (hash: string) => Promise<{ tx: unknown; operations: unknown } | null> }"
+      ],
+      "gate": {
+        "run": "npm run check && node --experimental-strip-types --test tests/runtime-boundaries.test.ts && printf 'PASS\\n'",
+        "expect": "PASS"
+      },
+      "commit": "feat: wire supported Testnet adapter behind operator mode",
+      "human_gate": true,
+      "allow_empty": false,
+      "status": "pending",
+      "gate_profile": "secret"
+    },
+    {
+      "id": "locale-latch:11",
+      "subsystem": "locale-latch",
+      "title": "Prepare explicit Testnet setup and proof commands",
+      "plan": "docs/superpowers/plans/2026-12-21-locale-latch.md",
+      "depends_on": [
+        "locale-latch:1",
+        "locale-latch:2",
+        "locale-latch:3",
+        "locale-latch:6",
+        "locale-latch:7",
+        "locale-latch:10"
+      ],
+      "effort": "high",
+      "model_tier": "top",
+      "files": {
+        "create": [
+          "src/setup.ts"
+        ],
+        "modify": [],
+        "test": [
+          "tests/setup-boundaries.test.ts"
+        ]
+      },
+      "provides": [],
+      "requires": [
+        "type Pins = { publisher: string; translator: string }",
+        "sourceKey(notice: string): string",
+        "editionKey(notice: string, locale: string, edition: string): string",
+        "digest(bytes: string): Buffer",
+        "const catalog: Record<NoticeId, Notice>",
+        "readSnapshot(pins: Pins, fetcher?: typeof fetch, now?: () => number): Promise<Snapshot>",
+        "type NoticeId = \"room-change\" | \"garden-chat\""
+      ],
+      "gate": {
+        "run": "npm run check && node --experimental-strip-types --test tests/setup-boundaries.test.ts && printf 'PASS\\n'",
+        "expect": "PASS"
+      },
+      "commit": "chore: prepare manually gated local Testnet setup",
+      "human_gate": true,
+      "allow_empty": false,
+      "status": "pending",
+      "gate_profile": "secret"
+    },
+    {
+      "id": "locale-latch:12",
+      "subsystem": "locale-latch",
+      "title": "Create disposable project Testnet actors",
+      "plan": "docs/superpowers/plans/2026-12-21-locale-latch.md",
+      "depends_on": [
+        "locale-latch:1",
+        "locale-latch:10",
+        "locale-latch:11"
+      ],
+      "effort": "high",
+      "model_tier": "top",
+      "files": {
+        "create": [],
+        "modify": [],
+        "test": []
+      },
+      "provides": [],
+      "requires": [],
+      "gate": {
+        "run": "git check-ignore -q .env && git check-ignore -q .local/pins.json && node --env-file=.env --experimental-strip-types src/setup.ts verify-wallets",
+        "expect": "PASS"
+      },
+      "commit": "chore: record verified disposable actor gate",
+      "human_gate": true,
+      "allow_empty": true,
+      "status": "pending",
+      "gate_profile": "wallet"
+    },
+    {
+      "id": "locale-latch:13",
+      "subsystem": "locale-latch",
+      "title": "Fund only the exact two disposable Testnet actors once",
+      "plan": "docs/superpowers/plans/2026-12-21-locale-latch.md",
+      "depends_on": [
+        "locale-latch:1",
+        "locale-latch:11",
+        "locale-latch:12"
+      ],
+      "effort": "high",
+      "model_tier": "top",
+      "files": {
+        "create": [
+          "src/retained.ts",
+          "src/effect-journal.ts",
+          "src/faucet.ts"
+        ],
+        "modify": [
+          "src/setup.ts"
+        ],
+        "test": [
+          "tests/faucet-bound.test.ts"
+        ]
+      },
+      "provides": [
+        "committed(id: AttemptId, active?: boolean): unknown",
+        "claimRetained(id: Id, proof: object): Promise<void>",
+        "fixedPins(): Promise<Pins>",
+        "requestJSON(path: string, f?: typeof fetch): Promise<JSONRead>",
+        "durableShape(input: unknown, id: AttemptId, actor: string, duration: number)",
+        "boundNow(): number",
+        "retained(): Retained",
+        "readCommitted(id: AttemptId, st: Retained, active?: boolean): unknown",
+        "liveClaim(st: Retained, expected: string): boolean"
+      ],
+      "requires": [
+        "type Pins = { publisher: string; translator: string }"
+      ],
+      "gate": {
+        "run": "npm run check && node --experimental-strip-types --test tests/faucet-bound.test.ts tests/setup-boundaries.test.ts && node --experimental-strip-types src/faucet.ts verify fund-publisher && node --experimental-strip-types src/faucet.ts verify fund-translator && printf 'PASS\\n'",
+        "expect": "PASS"
+      },
+      "commit": "feat: protect exact disposable Testnet faucet claims",
+      "human_gate": true,
+      "allow_empty": false,
+      "status": "pending",
+      "gate_profile": "faucet"
+    },
+    {
+      "id": "locale-latch:14",
+      "subsystem": "locale-latch",
+      "title": "Initialize exact synthetic records with reviewed, finite one-shot attempts",
+      "plan": "docs/superpowers/plans/2026-12-21-locale-latch.md",
+      "depends_on": [
+        "locale-latch:1",
+        "locale-latch:2",
+        "locale-latch:3",
+        "locale-latch:10",
+        "locale-latch:11",
+        "locale-latch:12",
+        "locale-latch:13"
+      ],
+      "effort": "xhigh",
+      "model_tier": "top",
+      "files": {
+        "create": [
+          "src/bound-testnet.ts"
+        ],
+        "modify": [],
+        "test": [
+          "tests/bound-testnet.test.ts"
+        ]
+      },
+      "provides": [
+        "binding(p: Pins, id: WriteId, input: unknown): Attempt",
+        "performBound(p: Pins, id: WriteId, secret: () => string | undefined, f?: typeof fetch): Promise<Result>",
+        "exactReceipt(a: Attempt, f?: typeof fetch): Promise<Result>",
+        "plannedAttempt(p: Pins, id: WriteId, sequence: string, from: number, until: number): Attempt"
+      ],
+      "requires": [
+        "type Pins = { publisher: string; translator: string }",
+        "readSnapshot(pins: Pins, fetcher?: typeof fetch, now?: () => number): Promise<Snapshot>",
+        "sourceKey(notice: string): string",
+        "editionKey(notice: string, locale: string, edition: string): string",
+        "digest(bytes: string): Buffer",
+        "base64(input: unknown, size: number): Buffer | null",
+        "const catalog: Record<NoticeId, Notice>",
+        "committed(id: AttemptId, active?: boolean): unknown",
+        "claimRetained(id: Id, proof: object): Promise<void>",
+        "fixedPins(): Promise<Pins>",
+        "requestJSON(path: string, f?: typeof fetch): Promise<JSONRead>",
+        "durableShape(input: unknown, id: AttemptId, actor: string, duration: number)",
+        "boundNow(): number"
+      ],
+      "gate": {
+        "run": "npm run check && node --experimental-strip-types --test tests/bound-testnet.test.ts && node --experimental-strip-types src/bound-testnet.ts verify-initial && printf 'PASS\\n'",
+        "expect": "PASS"
+      },
+      "commit": "feat: verify bound one-shot Testnet initialization",
+      "human_gate": true,
+      "allow_empty": false,
+      "status": "pending",
+      "gate_profile": "secret"
+    },
+    {
+      "id": "locale-latch:15",
+      "subsystem": "locale-latch",
+      "title": "Verify the one protected browser update and independent end-to-end control",
+      "plan": "docs/superpowers/plans/2026-12-21-locale-latch.md",
+      "depends_on": [
+        "locale-latch:1",
+        "locale-latch:2",
+        "locale-latch:3",
+        "locale-latch:4",
+        "locale-latch:6",
+        "locale-latch:7",
+        "locale-latch:8",
+        "locale-latch:9",
+        "locale-latch:10",
+        "locale-latch:11",
+        "locale-latch:12",
+        "locale-latch:13",
+        "locale-latch:14"
+      ],
+      "effort": "xhigh",
+      "model_tier": "top",
+      "files": {
+        "create": [
+          "src/live-gate.ts",
+          "src/live-proof.ts"
+        ],
+        "modify": [
+          "src/main.ts",
+          "src/testnet.ts",
+          "src/app.ts",
+          "public/view.mjs",
+          "tests/offline-browser.test.mjs"
+        ],
+        "test": [
+          "tests/live-bound.test.ts"
+        ]
+      },
+      "provides": [],
+      "requires": [
+        "type Pins = { publisher: string; translator: string }",
+        "readSnapshot(pins: Pins, fetcher?: typeof fetch, now?: () => number): Promise<Snapshot>",
+        "makeMain(args: string[], env: NodeJS.ProcessEnv): Promise<Server>",
+        "makeServer(options: Options): Server",
+        "toReport(snapshot: Snapshot, pins: Pins, mode: Mode, selection: Selection, now: number): Report",
+        "confirmedPair(report: Report, expected: PairBytes, ledger: number, now: number): boolean",
+        "committed(id: AttemptId, active?: boolean): unknown",
+        "fixedPins(): Promise<Pins>",
+        "retained(): Retained",
+        "readCommitted(id: AttemptId, st: Retained, active?: boolean): unknown",
+        "liveClaim(st: Retained, expected: string): boolean",
+        "binding(p: Pins, id: WriteId, input: unknown): Attempt",
+        "performBound(p: Pins, id: WriteId, secret: () => string | undefined, f?: typeof fetch): Promise<Result>",
+        "exactReceipt(a: Attempt, f?: typeof fetch): Promise<Result>",
+        "plannedAttempt(p: Pins, id: WriteId, sequence: string, from: number, until: number): Attempt"
+      ],
+      "gate": {
+        "run": "npm run check && node --experimental-strip-types --test tests/live-bound.test.ts tests/runtime-boundaries.test.ts tests/operator.test.ts tests/offline-browser.test.mjs && node --experimental-strip-types src/bound-testnet.ts verify-exact live-room-change && node --experimental-strip-types src/live-proof.ts verify-joined && printf 'PASS\\n'",
+        "expect": "PASS"
+      },
+      "commit": "feat: prove one precommitted Testnet room-change update",
+      "human_gate": true,
+      "allow_empty": false,
+      "status": "pending",
+      "gate_profile": "secret"
+    },
+    {
+      "id": "locale-latch:16",
+      "subsystem": "locale-latch",
+      "title": "Write the judge-facing web-app README and required run overlay",
+      "plan": "docs/superpowers/plans/2026-12-21-locale-latch.md",
+      "depends_on": [
+        "locale-latch:6",
+        "locale-latch:7",
+        "locale-latch:10",
+        "locale-latch:11"
+      ],
+      "effort": "medium",
+      "model_tier": "standard",
+      "files": {
+        "create": [
+          "README.md"
+        ],
+        "modify": [],
+        "test": []
+      },
+      "provides": [],
+      "requires": [],
+      "gate": {
+        "run": "node -e 'const f=require(\"node:fs\").readFileSync(\"README.md\",\"utf8\").split(/\\r?\\n/);const want=[\"# Locale Latch\",\"## Demo\",\"## What it does\",\"## Quickstart\",\"## Built at Stellar Hacks: Full Orbit\",\"## How it works\",\"## Tech stack\",\"## Run locally\",\"## How to run\",\"## Roadmap\",\"## License\"];let fence=false;const got=[];for(const l of f){if(l.startsWith(String.fromCharCode(96).repeat(3)))fence=!fence;else if(!fence&&/^#{1,2} /.test(l))got.push(l)};if(fence||f[0]!==\"<!-- readme-schema: R1-web-app v1 + event-overlay -->\"||JSON.stringify(got)!==JSON.stringify(want)){console.error(\"FAIL\");process.exitCode=1}else console.log(\"PASS\")'",
+        "expect": "PASS"
+      },
+      "commit": "docs: explain Locale Latch local run and evidence",
+      "human_gate": false,
+      "allow_empty": false,
+      "status": "pending"
+    }
+  ]
+}

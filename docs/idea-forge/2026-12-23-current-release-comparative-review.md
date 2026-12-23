@@ -1,0 +1,9 @@
+# Locale Latch — comparative recheck (2026-12-23, proposed, not approved)
+Current public release `45bdc0e7ed7b4591b78bbb237ef174dc74745f2b`. Original brief compared Weblate source-change status. Re-read [Weblate workflow documentation](https://docs.weblate.org/en/latest/workflows.html) and [Debian translation maintenance](https://www.debian.org/devel/website/uptodate.en.html) December 23; these already address aging translations. Debian ties original source revision to a translation and displays an outdated warning. Current Locale Latch puts publisher and translator identities into public account data and a printed edition's QR; it does not independently verify identity.
+| Official rubric | Current demonstrated edge / limit | Verdict for head-to-head |
+|---|---|---|
+| Working product 30 | Install/build/typecheck, 12/12 tests, keyless sample current/source-changed and transaction readback PASS; browser scenarios did not pass in this recovery environment. No comparator execution trial. | Unknown/non-win |
+| Innovation 25 | A visitor can check printed flyer status rather than editor repository state; two independent accounts and serverless reader are a distinct delivery mechanism. Original source-digest idea already exists outside Stellar. | Plausible narrow edge, not competitive approval |
+| Market fit 25 | Libraries and community publishers are concrete users, though no pilot or interviews exist. Weblate and Debian already serve translation workflows; printed notice use is unvalidated. | Unknown/no demonstrated win |
+| Code quality 20 | Strict TS, 12 tests, same-ledger expiry checks, but actual wallet untested and missing browser pass in this environment. No equivalent comparator code audit. | Unknown |
+Decision: fresh advancement not established. A new independent competitive judge would have to review current scope and actual comparator demonstrations. Do not infer current approval from the original archived brief.

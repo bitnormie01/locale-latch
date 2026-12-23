@@ -1,0 +1,4 @@
+# Historical brief — release scope distinction
+The dated recovered brief describes the original local prototype, not this published static application. Current source base `45bdc0e7ed7b4591b78bbb237ef174dc74745f2b`: Publisher and translator use separate Stellar Testnet accounts to publish notices and translations, and a QR reader checks whether a distributed flyer still matches the latest edition and source.
+Debian’s lagging translation status and Weblate’s editor workflow address software pages; this project uses printed QR flyers and two independent accounts. No measured customer adoption.
+The original campaign's own local closure reported accepted idea/architecture, but this review did not rerun its candidate tournament. Do not infer a new approved competitive result or historical source-to-current-release identity. See the current-release spec and provenance report.

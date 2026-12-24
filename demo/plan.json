@@ -1,0 +1,84 @@
+{
+  "title": "Locale Latch",
+  "baseUrl": "https://bitnormie01.github.io/locale-latch/",
+  "viewport": {
+    "width": 1360,
+    "height": 765
+  },
+  "layout": "framed",
+  "targetSeconds": 90,
+  "disclosures": [
+    "Public Stellar Testnet examples and prior results",
+    "synthetic voice Kokoro af_heart",
+    "no sped-up footage"
+  ],
+  "scenes": [
+    {
+      "id": "s0",
+      "title": "Locale Latch",
+      "minSeconds": 6.5,
+      "retakes": 3,
+      "sentences": [
+        "The library moved a workshop, but the Spanish flyer is still on the wall."
+      ]
+    },
+    {
+      "id": "s1",
+      "title": "A reader at the door",
+      "minSeconds": 18.5,
+      "retakes": 3,
+      "sentences": [
+        "Imagine arriving with a printed flyer and finding an empty room.",
+        "The library corrected the original notice yesterday.",
+        "How would you know whether your translation still matches it?",
+        "Locale Latch puts a code on the flyer that lets you check."
+      ]
+    },
+    {
+      "id": "s2",
+      "title": "The workshop moved",
+      "minSeconds": 25.5,
+      "retakes": 3,
+      "sentences": [
+        "Here is the visitor view for the sample workshop.",
+        "The translator published a Spanish edition based on an earlier English notice.",
+        "The publisher later moved the workshop to room four.",
+        "The page flags the translation as out of date and shows the revised wording.",
+        "A reader can see what changed before following the old directions."
+      ]
+    },
+    {
+      "id": "s3",
+      "title": "Compare a current flyer",
+      "minSeconds": 19.5,
+      "retakes": 3,
+      "sentences": [
+        "Now open the Garden Chat flyer.",
+        "This translation still points to the current version of its source.",
+        "The translator recorded a fingerprint of the original text on Stellar Testnet.",
+        "The reader compares it with the publisher’s latest text to detect a change."
+      ]
+    },
+    {
+      "id": "s4",
+      "title": "What current means",
+      "minSeconds": 12.5,
+      "retakes": 3,
+      "sentences": [
+        "Current tells you which version the translator used.",
+        "It cannot tell you whether the translation is accurate.",
+        "You still need to know who published the original notice."
+      ]
+    },
+    {
+      "id": "s5",
+      "title": "Try it yourself",
+      "minSeconds": 5.6,
+      "retakes": 3,
+      "sentences": [
+        "Scan for the sample flyers and check both results in your browser."
+      ]
+    }
+  ],
+  "generatedFrom": "docs/demo/2026-12-24-demo-script.md@sha256:ee760e7b93b9e8110dd09309b358a84ce4195f036710f54a6dc0611ab60a024f"
+}

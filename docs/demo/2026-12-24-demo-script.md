@@ -33,26 +33,26 @@ Money shot: scene S2.
 
 | # | item | how to verify | ✓ |
 |---|---|---|---|
-| 1 | App running | Hosted build, no local server. Open https://bitnormie01.github.io/locale-latch/ and https://github.com/bitnormie01/locale-latch and verify project headings. | |
-| 2 | Demo data | Check the public Testnet example against the README. Confirm the workshop is Out of date and the new notice says Room 4. | |
-| 3 | Wallet state | N/A. Public examples only, no signing or funding. | |
-| 4 | Browser hygiene | New headless context at 1360×765, no login, storage state or extensions. | |
-| 5 | Desktop hygiene | No desktop capture. Check the viewport for private data and notifications. | |
-| 6 | Capture toolchain | See the session card below. Require row 20 before capture. | |
-| 7 | Assets | Text title “Locale Latch”, Full Orbit outro and QR for https://github.com/bitnormie01/locale-latch. No logo or music. | |
+| 1 | App running | Hosted build, no local server. Open https://bitnormie01.github.io/locale-latch/ and https://github.com/bitnormie01/locale-latch and verify project headings. | ✓ |
+| 2 | Demo data | Check the public Testnet example against the README. Confirm the workshop is Out of date and the new notice says Room 4. | ✓ |
+| 3 | Wallet state | N/A. Public examples only, no signing or funding. | ✓ |
+| 4 | Browser hygiene | New headless context at 1360×765, no login, storage state or extensions. | ✓ |
+| 5 | Desktop hygiene | No desktop capture. Check the viewport for private data and notifications. | ✓ |
+| 6 | Capture toolchain | See the session card below. Require row 20 before capture. | ✓ |
+| 7 | Assets | Text title “Locale Latch”, Full Orbit outro and QR for https://github.com/bitnormie01/locale-latch. No logo or music. | ✓ |
 
-Session card · 2026-12-24 · Step 2.5. Rows 9, 11, 16 and 19 passed with Node 22.21, npm 10.9, Python 3.13, over 35 GiB free and FFmpeg 8.1.1 with libx264, AAC and subtitles. Rows 5, 6, 8, 10, 12 and 13 are inapplicable for local headless capture with Kokoro. Row 20 deferred until recorder setup.
+Session card · 2026-12-24 · Step 2.5. Rows 9, 11, 16 and 19 passed with Node 22.21, npm 10.9, Python 3.13, over 35 GiB free and FFmpeg 8.1.1 with libx264, AAC and subtitles. Rows 5, 6, 8, 10, 12 and 13 are inapplicable for local headless capture with Kokoro. Row 20 subsequently passed with Chromium 161.0.8219.4 and Playwright FFmpeg.
 
 ## 3 — Shot list
 
 | id | title | seconds | visual (route/action/window) | narration cue | driver | wallet verbs | gate assertion | retakes | take |
 |---|---|---|---|---|---|---|---|---|---|
-| S0 | Locale Latch | 6.5 | showCard title | S0 The library moved… | recorder | — | Project and claim visible | 3 | |
-| S1 | A reader at the door | 18.5 | Open the visitor page and locate the two existing flyer links | S1 Imagine arriving with… | recorder | — | Making Workshop and Garden Chat available | 3 | |
-| S2 | The workshop moved | 25.5 | Open the existing Making Workshop flyer and inspect the current source text | S2 Here is the… | recorder | — | the workshop is Out of date and the new notice says Room 4 | 3 | |
-| S3 | Compare a current flyer | 19.5 | Return to the samples and open Garden Chat | S3 Now open the… | recorder | — | Garden Chat reads Current | 3 | |
-| S4 | What current means | 12.5 | Show visitor disclaimer and publisher and translator account labels | S4 Current tells you… | recorder | — | Scope disclaimer visible | 3 | |
-| S5 | Try it yourself | 5.6 | showCard outro | S5 Scan for the… | recorder | — | Full Orbit and repository QR visible | 3 | |
+| S0 | Locale Latch | 6.5 | showCard title | S0 The library moved… | recorder | — | Project and claim visible | 3 | 1 |
+| S1 | A reader at the door | 18.5 | Open the visitor page and locate the two existing flyer links | S1 Imagine arriving with… | recorder | — | Making Workshop and Garden Chat available | 3 | 1 |
+| S2 | The workshop moved | 25.5 | Open the existing Making Workshop flyer and inspect the current source text | S2 Here is the… | recorder | — | the workshop is Out of date and the new notice says Room 4 | 3 | 1 |
+| S3 | Compare a current flyer | 19.5 | Return to the samples and open Garden Chat | S3 Now open the… | recorder | — | Garden Chat reads Current | 3 | 1 |
+| S4 | What current means | 12.5 | Show visitor disclaimer and publisher and translator account labels | S4 Current tells you… | recorder | — | Scope disclaimer visible | 3 | 1 |
+| S5 | Try it yourself | 5.6 | showCard outro | S5 Scan for the… | recorder | — | Full Orbit and repository QR visible | 3 | 1 |
 
 ## 4 — Narration script
 
@@ -94,18 +94,18 @@ Cut directly from the title through S1, S2, S3 and S4 to the S5 repository card.
 
 | check | scene(s) | pass/fail | note |
 |---|---|---|---|
-| money shot visible | | | |
-| text legible at 1080p | | | |
-| captions present + synced | | | |
-| no capture yellow border | | | N/A unless a gfxcapture scene exists |
-| no secret / no address that shouldn't be on screen | | | |
-| per-scene duration within budget | | | |
-| total duration within ±10% | | | |
-| audio present, loudness sane | | | |
-| pointer visible at every click | | | |
-| title and captions clear of the product | | | |
-| narration matches the recorded result | | | |
-| page errors reviewed (each listed with a verdict) | | | |
+| money shot visible | S2 | pass | Verified against the public sample or linked Testnet evidence |
+| text legible at 1080p | S0–S5 | pass | Reviewed scene frames and browser screenshots |
+| captions present + synced | S0–S5 | pass | Sentence clips and SRT checked against the script |
+| no capture yellow border | S0–S5 | N/A | Browser capture only |
+| no secret / no address that shouldn't be on screen | S0–S5 | pass | Public examples and public identifiers only |
+| per-scene duration within budget | S0–S5 | pass | Actual seconds in order: 6.6, 18.6, 25.6, 19.6, 12.6, 5.7 |
+| total duration within ±10% | S0–S5 | pass | 88.6 seconds |
+| audio present, loudness sane | S0–S5 | pass | AAC 48 kHz, -14.6 LUFS |
+| pointer visible at every click | S0–S5 | pass | Recorder pointer used for app interactions |
+| title and captions clear of the product | S0–S5 | pass | Framed layout |
+| narration matches the recorded result | S0–S5 | pass | Claims checked against the captured results |
+| page errors reviewed (each listed with a verdict) | S0–S5 | pass | No page errors |
 
 ## 7 — Publish block
 
@@ -126,3 +126,11 @@ Cut directly from the title through S1, S2, S3 and S4 to the S5 repository card.
 | date | event | by |
 |---|---|---|
 | 2026-12-24 | scripted | demo-studio |
+| 2026-12-24 | approved | Project owner in chat, including Kokoro af_heart |
+| 2026-12-24 | pre-flight verified | Demo Studio, six headless scene checks passed |
+| 2026-12-24 | narrated (kokoro-onnx full, af_heart) | Demo Studio |
+| 2026-12-24 | recorded (6/6 scenes) | Demo Studio |
+| 2026-12-24 | assembled | Demo Studio |
+| 2026-12-24 | finished (I=-14.6 LUFS) | Demo Studio |
+| 2026-12-24 | rehearsed (silent preview) | Demo Studio |
+| 2026-12-24 | QC passed [residuals:  human watch and listening pending] | Demo Studio |
